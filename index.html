@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Автобой — битва машин на двоих</title>
+    <meta name="description" content="Автобой — 3D-аркада про битву машин. Главный режим: два игрока на одном экране. Одиночный режим с ботами тоже есть.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Автобой — битва машин на двоих">
+    <meta property="og:description" content="Два игрока на одном экране. Одиночный режим с ботами тоже есть.">
+    <meta property="og:image" content="cover.jpg">
+    <meta name="theme-color" content="#160f0b">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="brand"><span class="brand-mark">DEN</span>CRAFT <span class="brand-dim">STUDIO</span></div>
+        <h1>АВТОБОЙ</h1>
+        <p class="tagline">Битва машин <em>на двоих</em></p>
+        <p class="sub">Два игрока на одном экране. Одиночный режим с ботами тоже есть.</p>
+      </header>
+
+      <main class="stage">
+        <div class="stage-glow"></div>
+        <div id="unity-container" class="unity-desktop">
+          <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
+
+          <div id="unity-loading-bar">
+            <div class="loading-kicker">Загружаем арену</div>
+            <div id="unity-progress-bar-empty">
+              <div id="unity-progress-bar-full"></div>
+            </div>
+            <div class="loading-note">Первый запуск может занять до минуты</div>
+          </div>
+
+          <div id="unity-warning"></div>
+
+          <div id="unity-footer">
+            <div id="unity-build-title">Автобой</div>
+            <div class="footer-note">Unity · WebGL</div>
+            <div id="unity-fullscreen-button" title="На весь экран" role="button" aria-label="На весь экран"></div>
+          </div>
+        </div>
+      </main>
+
+      <section class="info">
+        <div class="modes">
+          <article class="mode-card mode-main">
+            <span class="mode-tag">Главный режим</span>
+            <h2>На двоих</h2>
+            <p>Одна клавиатура, два экрана, одна арена. Половина управления — у первого игрока, половина — у второго.</p>
+          </article>
+          <article class="mode-card">
+            <span class="mode-tag">Тоже есть</span>
+            <h2>Один против ботов</h2>
+            <p>Выберите «1 игрок» и настройте число ботов от 0 до 8. Отличный способ освоиться перед битвой с другом.</p>
+          </article>
+        </div>
+
+        <div class="controls">
+          <article class="controls-card">
+            <h3>Игрок 1</h3>
+            <ul>
+              <li><kbd>W</kbd><kbd>S</kbd><span>газ / назад</span></li>
+              <li><kbd>A</kbd><kbd>D</kbd><span>поворот</span></li>
+              <li><kbd>Space</kbd><span>пулемёт</span></li>
+              <li><kbd>L-Shift</kbd><span>способность</span></li>
+              <li><kbd>Q</kbd><span>респавн</span></li>
+            </ul>
+          </article>
+          <article class="controls-card">
+            <h3>Игрок 2</h3>
+            <ul>
+              <li><kbd>↑</kbd><kbd>↓</kbd><span>газ / назад</span></li>
+              <li><kbd>←</kbd><kbd>→</kbd><span>поворот</span></li>
+              <li><kbd>Enter</kbd><span>пулемёт</span></li>
+              <li><kbd>R-Shift</kbd><span>способность</span></li>
+              <li><kbd>Backspace</kbd><span>респавн</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="hint">Полное управление показано в игре — кнопка со знаком вопроса. <kbd>Esc</kbd> — пауза. На телефоне появляются экранные стики.</p>
+      </section>
+
+      <footer class="footer">
+        <span>Автобой · 2026</span>
+        <nav>
+          <a href="https://github.com/denklin18-star/autobattle">Репозиторий</a>
+          <a href="https://github.com/denklin18-star">GitHub автора</a>
+          <a href="https://vk.ru/folkdens">ВКонтакте</a>
+        </nav>
+      </footer>
+    </div>
+
+    <script>
+      var container = document.querySelector("#unity-container");
+      var canvas = document.querySelector("#unity-canvas");
+      var loadingBar = document.querySelector("#unity-loading-bar");
+      var progressBarFull = document.querySelector("#unity-progress-bar-full");
+      var fullscreenButton = document.querySelector("#unity-fullscreen-button");
+      var warningBanner = document.querySelector("#unity-warning");
+
+      function unityShowBanner(msg, type) {
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+        }
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == 'error') div.style = 'background: #7a1d1d; color: #fff; padding: 10px;';
+        else {
+          if (type == 'warning') div.style = 'background: #7a5a1d; color: #fff; padding: 10px;';
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/GitHub.loader.js";
+      var config = {
+        dataUrl: buildUrl + "/GitHub.data",
+        frameworkUrl: buildUrl + "/GitHub.framework.js",
+        codeUrl: buildUrl + "/GitHub.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "MultiTool",
+        productName: "Автобой",
+        productVersion: "1.0",
+        showBanner: unityShowBanner,
+      };
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        document.getElementsByTagName('head')[0].appendChild(meta);
+        container.className = "unity-mobile";
+        canvas.className = "unity-mobile";
+      }
+
+      loadingBar.style.display = "flex";
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          progressBarFull.style.width = 100 * progress + "%";
+        }).then((unityInstance) => {
+          loadingBar.style.display = "none";
+          document.body.classList.add("game-ready");
+          fullscreenButton.onclick = () => {
+            unityInstance.SetFullscreen(1);
+          };
+        }).catch((message) => {
+          loadingBar.style.display = "none";
+          alert(message);
+        });
+      };
+
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
