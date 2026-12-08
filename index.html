@@ -5,14 +5,42 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Автобой - битва машин</title>
-    <meta name="description" content="Автобой - 3D-аркада про вооружённые машины. Можно сыграть с другом на одном компьютере или в одиночку против ботов.">
+    <meta name="description" content="Автобой - 3D-аркада про битву машин на двоих. Играйте с другом на одном компьютере или против ботов в одиночном режиме.">
+    <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Автобой - битва машин">
-    <meta property="og:description" content="3D-аркада про вооружённые машины. Игра на двоих на одном компьютере и одиночный режим с ботами.">
+    <meta property="og:description" content="3D-аркада про битву машин на двоих. Играйте с другом на одном компьютере или против ботов в одиночном режиме.">
     <meta property="og:url" content="https://avtoboi.github.io/">
     <meta property="og:image" content="https://avtoboi.github.io/cover.jpg">
     <meta name="theme-color" content="#0d0906">
     <link rel="canonical" href="https://avtoboi.github.io/">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Автобой",
+        "url": "https://avtoboi.github.io/",
+        "image": "https://avtoboi.github.io/cover.jpg",
+        "description": "3D-аркада про битву машин на двоих. Играйте с другом на одном компьютере или против ботов в одиночном режиме.",
+        "inLanguage": "ru",
+        "genre": ["Arcade", "Action"],
+        "gamePlatform": ["Web browser"],
+        "playMode": ["MultiPlayer", "SinglePlayer"],
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "author": {
+          "@type": "Person",
+          "name": "Денис Склизков",
+          "url": "https://github.com/denklin18-star"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "RUB"
+        }
+      }
+    </script>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
     <link rel="stylesheet" href="TemplateData/style.css">
@@ -27,10 +55,18 @@
           <div id="unity-progress-bar-full"></div>
         </div>
         <div class="loading-note">Загружаем арену…</div>
+        <div class="loading-desc">3D-аркада про битву машин на двоих. Играйте с другом или против ботов.</div>
       </div>
 
       <div id="unity-warning"></div>
     </div>
+
+    <noscript>
+      <div class="nojs">
+        <h1>Автобой - битва машин на двоих</h1>
+        <p>3D-аркада про вооружённые машины. Играйте с другом на одном компьютере или против ботов в одиночном режиме. Для запуска игры нужен JavaScript.</p>
+      </div>
+    </noscript>
 
     <script>
       var container = document.querySelector("#unity-container");
