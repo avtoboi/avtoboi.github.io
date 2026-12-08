@@ -91,15 +91,6 @@ body {
   opacity: 0.8;
 }
 
-.loading-desc {
-  width: min(460px, 78vw);
-  font-size: 13px;
-  line-height: 1.45;
-  text-align: center;
-  color: #d8c3ad;
-  opacity: 0.75;
-}
-
 .nojs {
   position: fixed;
   inset: 0;
