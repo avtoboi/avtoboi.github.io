@@ -4,9 +4,9 @@
 
 **3D-аркада про битву вооружённых машин.**
 
-[🎮 Играть](https://denklin18-star.github.io/autobattle/) · [👤 GitHub автора](https://github.com/denklin18-star)
+[🎮 Играть](https://avtoboi.github.io/) · [👤 GitHub автора](https://github.com/denklin18-star)
 
-<a href="https://denklin18-star.github.io/autobattle/">
+<a href="https://avtoboi.github.io/">
   <img src="./cover.jpg" alt="Автобой - битва машин" width="100%">
 </a>
 
