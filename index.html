@@ -5,11 +5,11 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Автобой - битва машин</title>
-    <meta name="description" content="Автобой - 3D-аркада про битву машин на двоих. Играйте с другом на одном компьютере или против ботов в одиночном режиме.">
+    <meta name="description" content="Автобой - 3D-аркада про битву машин на двоих и против ботов. 52 автомобиля, 4 уникальные карты, 24+ суперспособности, контейнеры и прокачка.">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Автобой - битва машин">
-    <meta property="og:description" content="3D-аркада про битву машин на двоих. Играйте с другом на одном компьютере или против ботов в одиночном режиме.">
+    <meta property="og:description" content="3D-аркада про битву машин на двоих и против ботов: 52 машины, 4 карты, суперспособности, контейнеры и улучшения.">
     <meta property="og:url" content="https://avtoboi.github.io/">
     <meta property="og:image" content="https://avtoboi.github.io/cover.jpg">
     <meta name="theme-color" content="#0d0906">
@@ -67,7 +67,15 @@
       </div>
     </noscript>
 
+    <script src="YandexBridge.js"></script>
     <script>
+      // Предотвращаем прокрутку страницы и браузерную справку F1 во время игры
+      window.addEventListener("keydown", function(e) {
+        if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "F1"].indexOf(e.code) !== -1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
       var container = document.querySelector("#unity-container");
       var canvas = document.querySelector("#unity-canvas");
       var loadingBar = document.querySelector("#unity-loading-bar");
@@ -93,15 +101,15 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/GitHub.loader.js";
+      var loaderUrl = buildUrl + "/Autoboy.loader.js";
       var config = {
-        dataUrl: buildUrl + "/GitHub.data",
-        frameworkUrl: buildUrl + "/GitHub.framework.js",
-        codeUrl: buildUrl + "/GitHub.wasm",
+        dataUrl: buildUrl + "/Autoboy.data.unityweb",
+        frameworkUrl: buildUrl + "/Autoboy.framework.js.unityweb",
+        codeUrl: buildUrl + "/Autoboy.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "MultiTool",
         productName: "Автобой",
-        productVersion: "1.0",
+        productVersion: "2.0",
         showBanner: unityShowBanner,
       };
 
@@ -113,6 +121,8 @@
         createUnityInstance(canvas, config, (progress) => {
           progressBarFull.style.width = 100 * progress + "%";
         }).then((unityInstance) => {
+          window.unityInstance = unityInstance;
+          if (window.YaGame) window.YaGame.onUnityReady();
           loadingBar.style.display = "none";
           document.body.classList.add("game-ready");
         }).catch((message) => {
