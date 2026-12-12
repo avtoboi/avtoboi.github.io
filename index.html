@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Автобой - битва машин</title>
-    <meta name="description" content="Автобой - 3D-аркада про битву машин на двоих и против ботов. 52 автомобиля, 4 уникальные карты, 24+ суперспособности, контейнеры и прокачка.">
+    <meta name="description" content="Автобой — динамичная 3D-аркада про битву вооружённых машин. Играй один против ботов или вдвоём за одним экраном на ПК и телефоне!">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Автобой - битва машин">
-    <meta property="og:description" content="3D-аркада про битву машин на двоих и против ботов: 52 машины, 4 карты, суперспособности, контейнеры и улучшения.">
+    <meta property="og:description" content="Весёлая 3D-аркада про битвы машин на аренах с разными картами, сумасшедшими способностями, коллекцией авто и режимом на двоих.">
     <meta property="og:url" content="https://avtoboi.github.io/">
-    <meta property="og:image" content="https://avtoboi.github.io/cover.jpg">
-    <meta name="theme-color" content="#0d0906">
+    <meta property="og:image" content="https://avtoboi.github.io/cover.jpg?v=2.3">
+    <meta name="theme-color" content="#0b1630">
     <link rel="canonical" href="https://avtoboi.github.io/">
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
     <script type="application/ld+json">
@@ -21,8 +21,8 @@
         "@type": "VideoGame",
         "name": "Автобой",
         "url": "https://avtoboi.github.io/",
-        "image": "https://avtoboi.github.io/cover.jpg",
-        "description": "3D-аркада про битву машин на двоих. Играйте с другом на одном компьютере или против ботов в одиночном режиме.",
+        "image": "https://avtoboi.github.io/cover.jpg?v=2.3",
+        "description": "Динамичная 3D-аркада про битву машин. Играйте с другом на одном компьютере или против ботов в одиночном режиме.",
         "inLanguage": "ru",
         "genre": ["Arcade", "Action"],
         "gamePlatform": ["Web browser"],
@@ -41,20 +41,21 @@
         }
       }
     </script>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="apple-touch-icon" href="favicon.png">
-    <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="icon" type="image/png" href="favicon.png?v=2.3">
+    <link rel="apple-touch-icon" href="favicon.png?v=2.3">
+    <link rel="stylesheet" href="TemplateData/style.css?v=2.3">
   </head>
   <body>
     <div id="unity-container">
       <canvas id="unity-canvas" tabindex="-1"></canvas>
 
       <div id="unity-loading-bar">
-        <div class="loading-title">АВТОБОЙ</div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
+        <div class="loading-slot">
+          <div id="unity-progress-bar-empty">
+            <div id="unity-progress-bar-full"></div>
+          </div>
+          <div class="loading-note" id="loading-note">ЗАГРУЗКА 0%</div>
         </div>
-        <div class="loading-note">Загружаем арену…</div>
       </div>
 
       <div id="unity-warning"></div>
@@ -67,7 +68,7 @@
       </div>
     </noscript>
 
-    <script src="YandexBridge.js"></script>
+    <script src="YandexBridge.js?v=2.3"></script>
     <script>
       // Предотвращаем прокрутку страницы и браузерную справку F1 во время игры
       window.addEventListener("keydown", function(e) {
@@ -80,7 +81,12 @@
       var canvas = document.querySelector("#unity-canvas");
       var loadingBar = document.querySelector("#unity-loading-bar");
       var progressBarFull = document.querySelector("#unity-progress-bar-full");
+      var loadingNote = document.querySelector("#loading-note");
       var warningBanner = document.querySelector("#unity-warning");
+
+      var ruPage = /^(ru|be|kk|uk)/i.test(navigator.language || "");
+      var loadWord = ruPage ? "ЗАГРУЗКА" : "LOADING";
+      if (loadingNote) loadingNote.textContent = loadWord + " 0%";
 
       function unityShowBanner(msg, type) {
         function updateBannerVisibility() {
@@ -101,7 +107,7 @@
       }
 
       var buildUrl = "Build";
-      var ver = "?v=2.2";
+      var ver = "?v=2.3";
       var loaderUrl = buildUrl + "/Autoboy.loader.js" + ver;
       var config = {
         dataUrl: buildUrl + "/Autoboy.data.unityweb" + ver,
@@ -110,17 +116,19 @@
         streamingAssetsUrl: "StreamingAssets",
         companyName: "MultiTool",
         productName: "Автобой",
-        productVersion: "2.2",
+        productVersion: "2.3",
         showBanner: unityShowBanner,
       };
 
-      loadingBar.style.display = "flex";
+      loadingBar.style.display = "block";
 
       var script = document.createElement("script");
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
-          progressBarFull.style.width = 100 * progress + "%";
+          var pct = Math.round(progress * 100);
+          progressBarFull.style.width = pct + "%";
+          if (loadingNote) loadingNote.textContent = loadWord + " " + pct + "%";
         }).then((unityInstance) => {
           window.unityInstance = unityInstance;
           if (window.YaGame) window.YaGame.onUnityReady();
