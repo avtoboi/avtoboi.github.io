@@ -11,7 +11,7 @@
     <meta property="og:title" content="Автобой - битва машин">
     <meta property="og:description" content="Весёлая 3D-аркада про битвы машин на аренах с разными картами, сумасшедшими способностями, коллекцией авто и режимом на двоих.">
     <meta property="og:url" content="https://avtoboi.github.io/">
-    <meta property="og:image" content="https://avtoboi.github.io/cover.jpg?v=2.3">
+    <meta property="og:image" content="https://avtoboi.github.io/cover.jpg?v=2.4">
     <meta name="theme-color" content="#0b1630">
     <link rel="canonical" href="https://avtoboi.github.io/">
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -21,7 +21,7 @@
         "@type": "VideoGame",
         "name": "Автобой",
         "url": "https://avtoboi.github.io/",
-        "image": "https://avtoboi.github.io/cover.jpg?v=2.3",
+        "image": "https://avtoboi.github.io/cover.jpg?v=2.4",
         "description": "Динамичная 3D-аркада про битву машин. Играйте с другом на одном компьютере или против ботов в одиночном режиме.",
         "inLanguage": "ru",
         "genre": ["Arcade", "Action"],
@@ -41,9 +41,9 @@
         }
       }
     </script>
-    <link rel="icon" type="image/png" href="favicon.png?v=2.3">
-    <link rel="apple-touch-icon" href="favicon.png?v=2.3">
-    <link rel="stylesheet" href="TemplateData/style.css?v=2.3">
+    <link rel="icon" type="image/png" href="favicon.png?v=2.4">
+    <link rel="apple-touch-icon" href="favicon.png?v=2.4">
+    <link rel="stylesheet" href="TemplateData/style.css?v=2.4">
   </head>
   <body>
     <div id="unity-container">
@@ -51,10 +51,126 @@
 
       <div id="unity-loading-bar">
         <div class="loading-slot">
-          <div id="unity-progress-bar-empty">
-            <div id="unity-progress-bar-full"></div>
+          <div class="loading-note" id="loading-note">ЗАГРУЗКА... 0%</div>
+          <div class="loading-frame-wrap">
+            <!-- Металлическая рама со светящимися оранжевыми заклёпками и прорезями -->
+            <svg class="loading-frame-svg" viewBox="0 0 640 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#768399"/>
+                  <stop offset="18%" stop-color="#4e586a"/>
+                  <stop offset="55%" stop-color="#333b49"/>
+                  <stop offset="88%" stop-color="#232935"/>
+                  <stop offset="100%" stop-color="#465063"/>
+                </linearGradient>
+                <linearGradient id="metalInner" x1="0" y1="14" x2="0" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1b212d"/>
+                  <stop offset="100%" stop-color="#3c4657"/>
+                </linearGradient>
+                <linearGradient id="orangeGlow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffe066"/>
+                  <stop offset="50%" stop-color="#ff8c00"/>
+                  <stop offset="100%" stop-color="#ff4800"/>
+                </linearGradient>
+                <radialGradient id="rivetGrad" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#fff099"/>
+                  <stop offset="55%" stop-color="#ff8c00"/>
+                  <stop offset="100%" stop-color="#9e3200"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Боковые светящиеся оранжевые вставки -->
+              <polygon points="10,41 25,22 25,60" fill="url(#orangeGlow)" stroke="#111622" stroke-width="2"/>
+              <polygon points="630,41 615,22 615,60" fill="url(#orangeGlow)" stroke="#111622" stroke-width="2"/>
+
+              <!-- Основной стальной бронекорпус со скошенными краями -->
+              <path d="M36,7 L108,7 L119,15 L521,15 L532,7 L604,7 L624,27 L624,55 L604,75 L532,75 L521,67 L119,67 L108,75 L36,75 L16,55 L16,27 Z"
+                    fill="url(#metalGrad)" stroke="#101520" stroke-width="3"/>
+              <!-- Верхний световой блик металла -->
+              <path d="M38,10 L107,10 L118,18 L522,18 L533,10 L602,10 L620,28" stroke="rgba(255,255,255,0.34)" stroke-width="2" fill="none"/>
+              <!-- Внутренняя фаска вокруг жёлоба -->
+              <rect x="33" y="18" width="574" height="46" rx="7" fill="url(#metalInner)" stroke="#0d111a" stroke-width="2"/>
+
+              <!-- 4 оранжевых заклёпки по углам -->
+              <circle cx="33" cy="24" r="4.6" fill="url(#rivetGrad)" stroke="#121722" stroke-width="1.5"/>
+              <circle cx="33" cy="58" r="4.6" fill="url(#rivetGrad)" stroke="#121722" stroke-width="1.5"/>
+              <circle cx="607" cy="24" r="4.6" fill="url(#rivetGrad)" stroke="#121722" stroke-width="1.5"/>
+              <circle cx="607" cy="58" r="4.6" fill="url(#rivetGrad)" stroke="#121722" stroke-width="1.5"/>
+
+              <!-- Светящиеся диагональные прорези сверху и снизу рамы -->
+              <g fill="url(#orangeGlow)">
+                <polygon points="64,9 70,9 66,15 60,15"/>
+                <polygon points="75,9 81,9 77,15 71,15"/>
+                <polygon points="86,9 92,9 88,15 82,15"/>
+                <polygon points="97,9 103,9 99,15 93,15"/>
+
+                <polygon points="60,67 66,67 70,73 64,73"/>
+                <polygon points="71,67 77,67 81,73 75,73"/>
+                <polygon points="82,67 88,67 92,73 86,73"/>
+                <polygon points="93,67 99,67 103,73 97,73"/>
+
+                <polygon points="537,9 543,9 547,15 541,15"/>
+                <polygon points="548,9 554,9 558,15 552,15"/>
+                <polygon points="559,9 565,9 569,15 563,15"/>
+                <polygon points="570,9 576,9 580,15 574,15"/>
+
+                <polygon points="541,67 547,67 543,73 537,73"/>
+                <polygon points="552,67 558,67 554,73 548,73"/>
+                <polygon points="563,67 569,67 565,73 559,73"/>
+                <polygon points="574,67 580,67 576,73 570,73"/>
+              </g>
+            </svg>
+
+            <!-- Жёлоб прогресса -->
+            <div id="unity-progress-bar-empty">
+              <div class="loading-track-clip">
+                <div id="unity-progress-bar-full"></div>
+              </div>
+              <!-- Суперкар с выхлопом и искрами, едущий вдоль полосы -->
+              <div id="loading-car-rig">
+                <div class="car-flame"></div>
+                <div class="car-sparks"><span></span><span></span><span></span><span></span></div>
+                <svg class="car-svg" viewBox="0 0 118 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="carBody" x1="16" y1="6" x2="108" y2="44" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#ff991a"/>
+                      <stop offset="45%" stop-color="#ff5e00"/>
+                      <stop offset="100%" stop-color="#c93600"/>
+                    </linearGradient>
+                    <linearGradient id="carGlass" x1="40" y1="12" x2="84" y2="38" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#364866"/>
+                      <stop offset="50%" stop-color="#141c2c"/>
+                      <stop offset="100%" stop-color="#222e44"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Тень под колёсами -->
+                  <ellipse cx="64" cy="46" rx="44" ry="5" fill="rgba(0,0,0,0.45)"/>
+                  <!-- Кузов суперкара (профиль 3/4, как на обложке) -->
+                  <path d="M14,22 L20,10 C32,7 56,6 76,8 C94,10 108,15 113,23 C115,27 114,34 110,38 C105,42 94,44 76,45 L28,45 C19,44 13,38 13,30 Z"
+                        fill="url(#carBody)" stroke="#141822" stroke-width="2.5"/>
+                  <!-- Глянцевый верхний блик кузова -->
+                  <path d="M24,12 C42,9 66,9 88,12 C98,14 105,17 109,21 C94,17 66,15 26,16 Z" fill="rgba(255,220,150,0.45)"/>
+                  <!-- Заднее антикрыло -->
+                  <path d="M12,13 L21,11 L23,36 L14,38 Z" fill="#1b202b" stroke="#0d1018" stroke-width="1.5"/>
+                  <!-- Кабина / стёкла -->
+                  <path d="M40,14 C52,12 68,12 80,17 L88,26 C78,30 56,31 40,27 Z" fill="url(#carGlass)" stroke="#101520" stroke-width="1.8"/>
+                  <path d="M46,15 C56,14 66,14 76,18 L70,21 C60,18 52,18 45,19 Z" fill="rgba(160,210,255,0.35)"/>
+                  <!-- Чёрный воздухозаборник Bugatti C-дуга -->
+                  <path d="M45,28 C58,27 72,28 77,36 C71,40 53,41 44,37 Z" fill="#181e29" stroke="#0d111a" stroke-width="1.5"/>
+                  <!-- Фары спереди -->
+                  <path d="M106,19 L112,23 L109,27 L102,24 Z" fill="#fff8d6"/>
+                  <path d="M105,31 L111,32 L108,36 L101,35 Z" fill="#fff8d6"/>
+                  <!-- Колёса -->
+                  <circle cx="33" cy="42" r="8.2" fill="#151922" stroke="#0a0c12" stroke-width="2"/>
+                  <circle cx="33" cy="42" r="4.2" fill="#8b97ab"/>
+                  <circle cx="33" cy="42" r="1.8" fill="#151922"/>
+                  <circle cx="88" cy="42" r="8.2" fill="#151922" stroke="#0a0c12" stroke-width="2"/>
+                  <circle cx="88" cy="42" r="4.2" fill="#8b97ab"/>
+                  <circle cx="88" cy="42" r="1.8" fill="#151922"/>
+                </svg>
+              </div>
+            </div>
           </div>
-          <div class="loading-note" id="loading-note">ЗАГРУЗКА 0%</div>
         </div>
       </div>
 
@@ -68,7 +184,7 @@
       </div>
     </noscript>
 
-    <script src="YandexBridge.js?v=2.3"></script>
+    <script src="YandexBridge.js?v=2.4"></script>
     <script>
       // Предотвращаем прокрутку страницы и браузерную справку F1 во время игры
       window.addEventListener("keydown", function(e) {
@@ -81,12 +197,22 @@
       var canvas = document.querySelector("#unity-canvas");
       var loadingBar = document.querySelector("#unity-loading-bar");
       var progressBarFull = document.querySelector("#unity-progress-bar-full");
+      var carRig = document.querySelector("#loading-car-rig");
       var loadingNote = document.querySelector("#loading-note");
       var warningBanner = document.querySelector("#unity-warning");
 
       var ruPage = /^(ru|be|kk|uk)/i.test(navigator.language || "");
-      var loadWord = ruPage ? "ЗАГРУЗКА" : "LOADING";
+      var loadWord = ruPage ? "ЗАГРУЗКА..." : "LOADING...";
       if (loadingNote) loadingNote.textContent = loadWord + " 0%";
+
+      function setLoadingProgress(progress) {
+        var clamped = Math.max(0, Math.min(1, progress));
+        var pct = Math.round(clamped * 100);
+        if (progressBarFull) progressBarFull.style.width = pct + "%";
+        // Суперкар аккуратно едет от 2% до 86% ширины жёлоба, чтобы его нос финишировал ровно у правого края!
+        if (carRig) carRig.style.left = (clamped * 86) + "%";
+        if (loadingNote) loadingNote.textContent = loadWord + " " + pct + "%";
+      }
 
       function unityShowBanner(msg, type) {
         function updateBannerVisibility() {
@@ -107,7 +233,7 @@
       }
 
       var buildUrl = "Build";
-      var ver = "?v=2.3";
+      var ver = "?v=2.4";
       var loaderUrl = buildUrl + "/Autoboy.loader.js" + ver;
       var config = {
         dataUrl: buildUrl + "/Autoboy.data.unityweb" + ver,
@@ -116,19 +242,18 @@
         streamingAssetsUrl: "StreamingAssets",
         companyName: "MultiTool",
         productName: "Автобой",
-        productVersion: "2.3",
+        productVersion: "2.4",
         showBanner: unityShowBanner,
       };
 
       loadingBar.style.display = "block";
+      setLoadingProgress(0);
 
       var script = document.createElement("script");
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
-          var pct = Math.round(progress * 100);
-          progressBarFull.style.width = pct + "%";
-          if (loadingNote) loadingNote.textContent = loadWord + " " + pct + "%";
+          setLoadingProgress(progress);
         }).then((unityInstance) => {
           window.unityInstance = unityInstance;
           if (window.YaGame) window.YaGame.onUnityReady();

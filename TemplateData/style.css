@@ -45,71 +45,182 @@ body {
   outline: none;
 }
 
-/* Экран загрузки с фирменной обложкой и полосой ровно между логотипом AUTOBOY и танком */
+/* Экран загрузки с фирменной обложкой и металлической полосой с гоночной машиной */
 #unity-loading-bar {
   position: absolute;
   inset: 0;
   z-index: 4;
   display: none;
-  background: url("../cover.jpg?v=2.3") center center / cover no-repeat #0b1630;
+  background: url("../cover.jpg?v=2.4") center center / cover no-repeat #0b1630;
 }
 
 .loading-slot {
   position: absolute;
   left: 50%;
-  top: calc(50% - max(7.5vh, 4.22vw));
+  top: calc(50% - max(7.2vh, 4.05vw));
   transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  width: min(440px, 72vw);
+  width: min(600px, 86vw);
+  pointer-events: none;
 }
 
-#unity-progress-bar-empty {
+.loading-note {
+  font-family: "Russo One", "Fira Sans Condensed", sans-serif;
+  font-style: italic;
+  font-size: clamp(16px, 2.2vw, 25px);
+  letter-spacing: 0.06em;
+  margin-bottom: -4px;
+  position: relative;
+  z-index: 3;
+  color: #ffd54f;
+  background: linear-gradient(180deg, #fff59d 0%, #ffb300 52%, #ff6d00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 2px 0 #141926)
+    drop-shadow(1px 0 0 #141926)
+    drop-shadow(-1px 0 0 #141926)
+    drop-shadow(0 -1px 0 #141926)
+    drop-shadow(0 4px 10px rgba(0, 0, 0, 0.72));
+}
+
+.loading-frame-wrap {
+  position: relative;
   width: 100%;
-  height: 28px;
-  padding: 3px;
-  border-radius: 15px;
-  background: rgba(14, 22, 42, 0.88);
-  border: 3.5px solid #0e1628;
-  box-shadow:
-    0 6px 0 rgba(10, 16, 30, 0.72),
-    0 12px 26px rgba(0, 0, 0, 0.45),
-    inset 0 3px 6px rgba(0, 0, 0, 0.65);
+  aspect-ratio: 640 / 82;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+}
+
+.loading-frame-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Внутренний жёлоб шкалы внутри металлической рамы */
+#unity-progress-bar-empty {
+  position: absolute;
+  left: 5.8%;
+  right: 5.8%;
+  top: 25.5%;
+  bottom: 25.5%;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #0d121c 0%, #1a2232 55%, #121824 100%);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85), inset 0 -1px 2px rgba(255, 255, 255, 0.08);
+  overflow: visible;
+}
+
+.loading-track-clip {
+  position: absolute;
+  inset: 2px;
+  border-radius: 4px;
   overflow: hidden;
 }
 
+/* Оранжево-золотые скошенные сегменты заполнения */
 #unity-progress-bar-full {
   position: relative;
   width: 0%;
   height: 100%;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #fff176 0%, #ffb703 48%, #fb8500 100%);
-  box-shadow: 0 0 16px rgba(255, 183, 3, 0.75);
-  transition: width 0.14s ease-out;
+  border-radius: 3px;
   overflow: hidden;
+  transition: width 0.14s ease-out;
+  background:
+    repeating-linear-gradient(
+      -58deg,
+      transparent 0px,
+      transparent 17px,
+      rgba(16, 22, 34, 0.92) 17px,
+      rgba(16, 22, 34, 0.92) 26px
+    ),
+    linear-gradient(90deg, #ff5500 0%, #ff8c00 48%, #ffd426 84%, #fff89c 100%);
+  box-shadow: 0 0 18px rgba(255, 165, 0, 0.72);
 }
 
 #unity-progress-bar-full::after {
   content: "";
   position: absolute;
-  inset: 0 0 50% 0;
-  border-radius: 10px 10px 4px 4px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.05));
+  inset: 0 0 48% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
 }
 
-.loading-note {
-  font-family: "Russo One", "Fira Sans Condensed", sans-serif;
-  font-size: 16px;
-  letter-spacing: 0.09em;
-  color: #ffffff;
-  text-shadow:
-    0 2px 0 #0e1628,
-    1px 0 0 #0e1628,
-    -1px 0 0 #0e1628,
-    0 -1px 0 #0e1628,
-    0 4px 10px rgba(0, 0, 0, 0.7);
+/* Гоночный суперкар на переднем крае прогресса + реактивное пламя и искры */
+#loading-car-rig {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  height: 152%;
+  aspect-ratio: 118 / 54;
+  transform: translate(-18%, -50%);
+  transition: left 0.14s ease-out;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.car-flame {
+  position: absolute;
+  right: 76%;
+  top: 50%;
+  width: 58%;
+  height: 58%;
+  transform: translateY(-50%);
+  background: radial-gradient(ellipse at 92% 50%, #ffffff 0%, #ffe666 28%, #ff7b00 62%, rgba(255, 80, 0, 0) 100%);
+  filter: blur(1.5px);
+  animation: flameFlicker 0.12s infinite alternate ease-in-out;
+}
+
+.car-sparks {
+  position: absolute;
+  right: 78%;
+  top: 50%;
+  width: 66%;
+  height: 95%;
+  transform: translateY(-50%);
+  overflow: visible;
+}
+
+.car-sparks span {
+  position: absolute;
+  right: 6%;
+  width: 5px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #ffe066;
+  box-shadow: 0 0 6px #ff8c00;
+  animation: sparkFly 0.45s infinite linear;
+}
+.car-sparks span:nth-child(1) { top: 24%; animation-delay: 0s; }
+.car-sparks span:nth-child(2) { top: 52%; animation-delay: 0.14s; width: 7px; }
+.car-sparks span:nth-child(3) { top: 76%; animation-delay: 0.28s; }
+.car-sparks span:nth-child(4) { top: 38%; animation-delay: 0.36s; width: 4px; background: #fff; }
+
+.car-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.78));
+  animation: carVibe 0.18s infinite alternate ease-in-out;
+}
+
+@keyframes flameFlicker {
+  from { transform: translateY(-50%) scaleX(0.86) scaleY(0.9); opacity: 0.88; }
+  to   { transform: translateY(-50%) scaleX(1.18) scaleY(1.12); opacity: 1; }
+}
+
+@keyframes sparkFly {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(-44px, -6px) scale(0.3); opacity: 0; }
+}
+
+@keyframes carVibe {
+  from { transform: translateY(-0.5px); }
+  to   { transform: translateY(0.6px); }
 }
 
 .nojs {
@@ -156,5 +267,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #unity-progress-bar-full { transition: none; }
+  #unity-progress-bar-full, #loading-car-rig { transition: none; }
+  .car-flame, .car-sparks span, .car-svg { animation: none; }
 }
