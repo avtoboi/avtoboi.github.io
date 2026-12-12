@@ -101,15 +101,16 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Autoboy.loader.js";
+      var ver = "?v=2.1";
+      var loaderUrl = buildUrl + "/Autoboy.loader.js" + ver;
       var config = {
-        dataUrl: buildUrl + "/Autoboy.data.unityweb",
-        frameworkUrl: buildUrl + "/Autoboy.framework.js.unityweb",
-        codeUrl: buildUrl + "/Autoboy.wasm.unityweb",
+        dataUrl: buildUrl + "/Autoboy.data.unityweb" + ver,
+        frameworkUrl: buildUrl + "/Autoboy.framework.js.unityweb" + ver,
+        codeUrl: buildUrl + "/Autoboy.wasm.unityweb" + ver,
         streamingAssetsUrl: "StreamingAssets",
         companyName: "MultiTool",
         productName: "Автобой",
-        productVersion: "2.0",
+        productVersion: "2.1",
         showBanner: unityShowBanner,
       };
 
